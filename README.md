@@ -1,6 +1,6 @@
 # DEV TINUADE website source code
 
-Latest version: white animated loader, five pages and five portfolio projects.
+Latest version: multimedia loader, motion system, five pages and five portfolio projects.
 
 ## Included pages
 - Home: index.html
@@ -12,8 +12,8 @@ Latest version: white animated loader, five pages and five portfolio projects.
 ## Technology
 Plain HTML, CSS and JavaScript, served and built with Vite.
 All page content is editable. Shared styles are in public/assets/style.css and shared
-behavior (intro, replay, skip, menu and motion controls) is in public/assets/app.js.
-Google Fonts loads online; system fonts are provided as fallbacks.
+behaviour (loader, sound, menu, reveals, filters, project brief) is in public/assets/app.js.
+Google Fonts (Manrope, DM Sans, Instrument Serif) load online; system fonts are fallbacks.
 
 ## Preview locally
 Open a terminal in the project folder and run:
@@ -40,11 +40,27 @@ https://devtinuade.netlify.app). Review contact details and project URLs.
 No contact form, database, API keys or backend are needed: the buttons open
 WhatsApp, email, phone and Instagram directly.
 
-## Intro
-The Home page plays the five-second animated introduction. Other pages open
-directly; Replay intro is available in every footer. Skip intro and Escape end
-it early. The intro is made with the browser Web Animations API.
-The supplied GIF contains a still frame used as a moving background texture.
+## Loader (multimedia intro)
+The loader plays once per browser session, on whichever page a visitor opens first.
+It has three acts: a canvas particle network with the logo mark drawing itself, a white
+flood revealing the logo with "Design. Build. Grow.", then a blue curtain into the page.
+Progress follows real loading (fonts, page, logo) with a minimum of about 3.6 seconds and
+a cap of 8 seconds. An optional soundtrack is synthesised with the Web Audio API (no audio
+files); it is off by default and the choice is remembered. Skip intro or Escape ends it,
+and Replay intro in every footer plays it again.
+
+## Motion and accessibility
+Reduced-motion settings shorten the loader to a calm fade and switch off motion effects.
+Pause motion (hero and footer) does the same and is remembered. Without JavaScript all
+content is visible and the loader never appears. Page-to-page transitions use the
+browser's View Transitions where supported.
+
+## Workflow features
+- Services: "Not sure where to start?" links to Contact with services preselected
+  (/contact/?service=website, or several: ?service=google,ads).
+- Work: project filters (All, Websites, Portals & apps, Education), set by data-cats on each card.
+- Contact: the project brief composes a WhatsApp or email message; nothing is stored.
+- Every page ends with a link to the next page.
 
 ## Portfolio
 RealJoy Schools, StudyPal AI, RealJoy Lesson Note Portal, ATAS-LASU and
@@ -54,7 +70,8 @@ The Home page has two featured projects.
 ## Editing
 Change content in the page HTML files. Shared navigation and footer markup
 appear in all five files, so update every page when changing either.
-Change the cache version on the stylesheet and script URLs when necessary.
+Shared parts include the loader, header, mobile menu and footer.
+Change the cache version (?v=5) on the stylesheet and script URLs when necessary.
 The build copies public/assets into dist/assets automatically.
 
 The previous React UI remains in src as an inactive reference. The local
