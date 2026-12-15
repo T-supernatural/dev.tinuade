@@ -554,34 +554,85 @@
       const name = brief.elements.name.value.trim();
       const biz = brief.elements.business.value.trim();
       const msg = brief.elements.message.value.trim();
+      const email = brief.elements.email.value.trim();
+      const phone = brief.elements.phone.value.trim();
       const lines = ['Hi Michael, I’d like to discuss a project with DEV TINUADE.', ''];
       if (name) lines.push(`Name: ${name}`);
       if (biz) lines.push(`Business / project: ${biz}`);
+      if (email) lines.push(`Email: ${email}`);
+      if (phone) lines.push(`Phone: ${phone}`);
       if (services.length) lines.push(`I need: ${services.join(', ')}`);
       if (timeline) lines.push(`Timeline: ${timeline}`);
       if (msg) lines.push('', 'About the project:', msg);
       const done = [services.length > 0, !!timeline, !!(name || msg)];
       sets.forEach((s, i) => s.classList.toggle('is-done', done[i]));
       progress.style.setProperty('--p', done.filter(Boolean).length / 3);
-      return { text: lines.join('\n'), services, name, biz, msg };
+      return { text: lines.join('\n'), services, name, biz, msg, email, phone, timeline };
     }
     const update = () => { preview.textContent = compose().text; };
     brief.addEventListener('input', update);
     brief.addEventListener('change', (e) => { update(); if (e.target.matches('input[type=checkbox], input[type=radio]')) sound.tick(); });
     update();
 
+    const say = (msg, kind = '') => {
+      note.textContent = msg;
+      note.classList.toggle('is-error', kind === 'error');
+      note.classList.toggle('is-sent', kind === 'sent');
+    };
+    const complain = (msg, field) => {
+      say(msg, 'error');
+      brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake');
+      field?.focus();
+    };
+
+    // Sends the brief to the site's own mailbox (netlify/functions/enquiries.mjs),
+    // which the private workspace collects from. The id makes a retry safe: it is stored once.
+    let enquiryId = '';
+    async function sendDirect(data, button) {
+      const el = brief.elements;
+      if (!data.name) return complain('Please add your name.', el.name);
+      if (!data.email && !data.phone) return complain('Please add an email address or phone number so Michael can reply.', el.email);
+      if (!el.email.checkValidity()) return complain('Please check your email address.', el.email);
+      enquiryId ||= crypto.randomUUID();
+      button.disabled = true;
+      say('Sending…');
+      try {
+        const res = await fetch('/api/enquiries', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            id: enquiryId, name: data.name, business: data.biz, email: data.email, phone: data.phone,
+            services: $$('input[name=service]:checked', brief).map((i) => i.value),
+            timeline: data.timeline, message: data.msg, website_url: el.website_url.value,
+          }),
+          signal: AbortSignal.timeout(15000),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (res.status === 422) return complain(out.error, el[out.field]);
+        if (res.status === 429) return complain('Too many attempts. Please wait a minute, or use WhatsApp or email below.');
+        if (res.status !== 201 || !out.ok) throw new Error('not accepted');
+        enquiryId = '';
+        brief.reset(); update();
+        say('Thank you! Your enquiry has been sent. Michael will get back to you.', 'sent');
+        sound.chime(); toast('Enquiry sent');
+      } catch {
+        // Keep everything typed, and offer the routes that don't depend on our server.
+        complain('We couldn’t send that just now. Your details are still here: please use WhatsApp or email instead.');
+      } finally {
+        button.disabled = false;
+      }
+    }
+
     brief.addEventListener('submit', (e) => {
       e.preventDefault();
-      const via = e.submitter?.dataset.via || 'whatsapp';
+      const via = e.submitter?.dataset.via || 'direct';
       const data = compose();
       if (!data.services.length && !data.msg) {
-        note.textContent = 'Pick at least one option or describe your project first.';
-        note.classList.add('is-error');
-        brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake');
-        $('input[name=service]', brief).focus();
+        complain('Pick at least one option or describe your project first.', $('input[name=service]', brief));
         return;
       }
-      note.textContent = noteDefault; note.classList.remove('is-error');
+      if (via === 'direct') { sendDirect(data, e.submitter || $('.brief-send', brief)); return; }
+      say(noteDefault);
       sound.chime();
       const url = via === 'email'
         ? `mailto:tinuademichael@gmail.com?subject=${encodeURIComponent('Project enquiry — ' + (data.biz || data.name || 'DEV TINUADE'))}&body=${encodeURIComponent(data.text)}`

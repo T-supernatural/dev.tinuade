@@ -37,8 +37,8 @@ All five routes have their own index.html, so an SPA redirect is unnecessary.
 Update the canonical URL in each HTML page and the website origin in
 sitemap.xml and robots.txt to your final domain (for example,
 https://devtinuade.netlify.app). Review contact details and project URLs.
-No contact form, database, API keys or backend are needed: the buttons open
-WhatsApp, email, phone and Instagram directly.
+The contact form uses one Netlify Function (see Connection to the workspace). WhatsApp,
+email, phone and Instagram links work without it.
 
 ## Loader (multimedia intro)
 The loader plays once per browser session, on whichever page a visitor opens first.
@@ -59,8 +59,23 @@ browser's View Transitions where supported.
 - Services: "Not sure where to start?" links to Contact with services preselected
   (/contact/?service=website, or several: ?service=google,ads).
 - Work: project filters (All, Websites, Portals & apps, Education), set by data-cats on each card.
-- Contact: the project brief composes a WhatsApp or email message; nothing is stored.
+- Contact: "Send enquiry" delivers the project brief to the private workspace (see below);
+  WhatsApp and email open the visitor's own app instead and store nothing.
 - Every page ends with a link to the next page.
+
+## Connection to the workspace (my-website-monitor)
+This is the public site; my-website-monitor is the owner's private operations app.
+
+    visitor -> /api/enquiries (netlify/functions/enquiries.mjs) -> private Netlify Blobs store
+    workspace -> collects every few minutes -> Clients > Enquiries -> held copy is erased
+
+The workspace always calls this site, never the other way round, so it can stay on a private
+computer and enquiries wait safely while it is off.
+
+Setup: in Netlify, Site configuration > Environment variables, add WORKSPACE_SYNC_TOKEN with
+the same value as SITE_ENQUIRIES_TOKEN in the workspace's .env, then redeploy. Until then
+"Send enquiry" points visitors to WhatsApp and email. Never put the token in this repository
+or in browser code. Plain `npm run dev` does not run the function; use the deployed site.
 
 ## Portfolio
 RealJoy Schools, StudyPal AI, RealJoy Lesson Note Portal, ATAS-LASU and

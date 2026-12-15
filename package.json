@@ -9,17 +9,18 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.13",
     "@vitejs/plugin-react": "5.0.4",
-    "vite": "7.1.12",
+    "framer-motion": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "react-icons": "latest",
     "react-router-dom": "latest",
-    "framer-motion": "latest",
-    "react-icons": "latest"
+    "vite": "7.1.12"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17",
+    "autoprefixer": "latest",
     "postcss": "latest",
-    "autoprefixer": "latest"
+    "tailwindcss": "^3.4.17"
   }
 }

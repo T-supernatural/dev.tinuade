@@ -456,7 +456,7 @@ fieldset.is-done .leg-num { background: var(--blue); color: #fff; }
 .chip input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; gap: 6px; }
 .chip input:checked + span svg { width: 16px; opacity: 1; }
 .chip input:focus-visible + span { outline: 3px solid var(--sky); outline-offset: 2px; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
 .field { position: relative; margin-bottom: 10px; }
 .field input, .field textarea { width: 100%; font: inherit; font-size: 15px; color: var(--ink); padding: 26px 16px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--mist); resize: vertical; transition: border-color .3s, background .3s, box-shadow .3s; }
 .field textarea { min-height: 120px; }
@@ -471,8 +471,12 @@ fieldset.is-done .leg-num { background: var(--blue); color: #fff; }
 .brief-preview pre { margin: 0; padding: 0 16px 16px; white-space: pre-wrap; font-family: var(--body); font-size: 14px; line-height: 1.6; color: var(--ink); }
 .brief-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .brief-actions .btn { flex: 1 1 200px; }
+.brief-actions .brief-send { flex-basis: 100%; }
+.brief-actions .btn:disabled { opacity: .6; cursor: progress; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .brief-note { margin-top: 14px; font-size: 13px; color: var(--soft); }
 .brief-note.is-error { color: #b42318; font-weight: 600; }
+.brief-note.is-sent { color: #15803d; font-weight: 600; }
 .brief.shake { animation: shake .5s var(--ease); }
 
 /* ---------- Loader (multimedia intro) ---------- */
