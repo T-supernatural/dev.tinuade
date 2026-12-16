@@ -2,3 +2,7 @@ node_modules/
 dist/
 *.log
 ui-backup-*.zip
+
+.ct1/
+.freebuff/
+.shots/

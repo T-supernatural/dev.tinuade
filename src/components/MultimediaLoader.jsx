@@ -50,7 +50,7 @@ export default function MultimediaLoader({ onComplete }) {
       <header className="brand-intro__header"><span>DIGITAL GROWTH AGENCY</span><button ref={skip} onClick={() => finish.current()}>Skip intro ↗</button></header>
       <div className="brand-intro__center">
         <div className="brand-intro__halo" aria-hidden="true" />
-        <div className="brand-intro__logo"><img src="/dev-tinuade-logo.jpg" width="1024" height="1024" alt="DEV TINUADE" fetchPriority="high" /></div>
+        <div className="brand-intro__logo"><img src="/assets/logo.png" width="1024" height="1024" alt="DEV TINUADE" fetchPriority="high" /></div>
         <p className="brand-intro__tagline">Your vision. Our craft. <strong>Real growth.</strong></p>
         <p className="brand-intro__services">WEB <span>·</span> VISIBILITY <span>·</span> ADS <span>·</span> AI</p>
       </div>

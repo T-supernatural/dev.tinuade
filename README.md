@@ -1,6 +1,6 @@
 # DEV TINUADE website source code
 
-Latest version: multimedia loader, motion system, five pages and five portfolio projects.
+Latest version: five pages, an accessible sliding hero and five portfolio projects.
 
 ## Included pages
 - Home: index.html
@@ -12,7 +12,7 @@ Latest version: multimedia loader, motion system, five pages and five portfolio 
 ## Technology
 Plain HTML, CSS and JavaScript, served and built with Vite.
 All page content is editable. Shared styles are in public/assets/style.css and shared
-behaviour (loader, sound, menu, reveals, filters, project brief) is in public/assets/app.js.
+behaviour (header, menu, reveals, hero slider, filters, project brief) is in public/assets/app.js.
 Google Fonts (Manrope, DM Sans, Instrument Serif) load online; system fonts are fallbacks.
 
 ## Preview locally
@@ -40,20 +40,13 @@ https://devtinuade.netlify.app). Review contact details and project URLs.
 The contact form uses one Netlify Function (see Connection to the workspace). WhatsApp,
 email, phone and Instagram links work without it.
 
-## Loader (multimedia intro)
-The loader plays once per browser session, on whichever page a visitor opens first.
-It has three acts: a canvas particle network with the logo mark drawing itself, a white
-flood revealing the logo with "Design. Build. Grow.", then a blue curtain into the page.
-Progress follows real loading (fonts, page, logo) with a minimum of about 3.6 seconds and
-a cap of 8 seconds. An optional soundtrack is synthesised with the Web Audio API (no audio
-files); it is off by default and the choice is remembered. Skip intro or Escape ends it,
-and Replay intro in every footer plays it again.
-
-## Motion and accessibility
-Reduced-motion settings shorten the loader to a calm fade and switch off motion effects.
-Pause motion (hero and footer) does the same and is remembered. Without JavaScript all
-content is visible and the loader never appears. Page-to-page transitions use the
-browser's View Transitions where supported.
+## Hero and motion
+The homepage hero is a four-slide carousel written in vanilla JavaScript. It autoplays every
+6.5 seconds, pauses on hover, keyboard focus and hidden tabs, and supports arrows, dots,
+swipe and left/right arrow keys. Reduced-motion visitors get manual navigation only.
+The intro loader and sound toggle have been removed; content is visible immediately with
+short, calm reveal animations. Favicons, the Open Graph image and the transparent logo live
+under public (logo.png, fav-icon-*.png, og-image.png).
 
 ## Workflow features
 - Services: "Not sure where to start?" links to Contact with services preselected
@@ -85,7 +78,7 @@ The Home page has two featured projects.
 ## Editing
 Change content in the page HTML files. Shared navigation and footer markup
 appear in all five files, so update every page when changing either.
-Shared parts include the loader, header, mobile menu and footer.
+Shared parts include the header, mobile menu and footer.
 Change the cache version (?v=5) on the stylesheet and script URLs when necessary.
 The build copies public/assets into dist/assets automatically.
 
