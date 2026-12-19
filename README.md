@@ -75,6 +75,24 @@ RealJoy Schools, StudyPal AI, RealJoy Lesson Note Portal, ATAS-LASU and
 Yakoyo Restaurant. Descriptions and project links live in work/index.html.
 The Home page has two featured projects.
 
+## Managed content (Operations Centre publishing)
+Portfolio, services, articles, announcements, testimonials and company
+information are managed in the private workspace (Website Management) and
+published here as committed JSON files under `content/`:
+
+    content/portfolio.json   content/services.json   content/articles.json
+    content/announcements.json   content/testimonials.json   content/site.json
+
+`npm run build` first runs `scripts/generate-content.mjs`, which turns those
+files into `public/assets/content.js` (`window.SITE_CONTENT`), static article
+pages under `public/articles/<slug>/`, an articles index, and sitemap entries.
+`public/assets/app.js` renders services/projects/testimonials/announcements
+from SITE_CONTENT when present and falls back to the hardcoded HTML if not,
+so published edits appear after the next Netlify deploy (a push to main).
+Do not hand-edit content/*.json for routine updates — publish from the
+Operations Centre so drafts, reviews and history stay consistent. Media used
+by published content is committed under `public/uploads/`.
+
 ## Editing
 Change content in the page HTML files. Shared navigation and footer markup
 appear in all five files, so update every page when changing either.

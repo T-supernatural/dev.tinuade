@@ -70,6 +70,90 @@
   $$('a', menu || document.createElement('div')).forEach((a) => a.addEventListener('click', () => setMenu(false)));
   matchMedia('(min-width: 901px)').addEventListener?.('change', (e) => { if (e.matches && body.classList.contains('menu-open')) setMenu(false); });
 
+  /* ---------- Managed content (window.SITE_CONTENT, published by the Operations Centre) ---------- */
+  try {
+    const SITE = window.SITE_CONTENT;
+    if (SITE) {
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+      const safeHref = (u) => (typeof u === 'string' && (u.startsWith('https://') || u.startsWith('http://') || u.startsWith('/')) ? u : '#');
+      const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+      const hostOf = (u) => { try { return new URL(u).host; } catch { return ''; } };
+      const projectCard = (p) => {
+        const url = safeHref(p.externalUrl || '#');
+        const art = (p.artLines || []).map(esc).join('<br>');
+        const img = p.image ? `<img class="pm-photo" src="${esc(safeHref(p.image))}" alt="" loading="lazy">` : '';
+        return `<a class="project" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-cats="${esc((p.cats || []).join(' '))}" data-reveal>
+<div class="project-media theme-${esc(p.theme || 'school')}">
+${img}
+<div class="pm-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="pm-url">${esc(hostOf(url))}</span></div>
+<div class="pm-body">
+<span class="pm-cat">${esc(p.category || '')}</span>
+<span class="pm-art">${art}</span>
+<span class="pm-foot"><span>${esc(p.title)}</span><span>${esc(p.footLabel || 'Web experience')}</span></span>
+</div>
+<span class="pm-shape" aria-hidden="true"></span>
+</div>
+<div class="project-info">
+<div><h3>${esc(p.title)}</h3><p>${esc(p.shortDescription || p.description || '')}</p></div>
+<span class="project-go" aria-hidden="true">${arrow}</span>
+</div>
+<span class="sr-only">(opens in a new tab)</span>
+</a>`;
+      };
+      const portfolio = Array.isArray(SITE.portfolio) ? SITE.portfolio : [];
+      const workGrid = $('[data-projects]');
+      if (workGrid && portfolio.length) {
+        workGrid.innerHTML = portfolio.map(projectCard).join('');
+        const counts = { all: portfolio.length, websites: 0, apps: 0, education: 0 };
+        portfolio.forEach((p) => { (p.cats || []).forEach((c) => { if (c in counts) counts[c] += 1; }); });
+        $$('[data-filter]').forEach((btn) => { const sup = $('sup', btn); if (sup && btn.dataset.filter in counts) sup.textContent = String(counts[btn.dataset.filter]); });
+        const status = $('.filter-status');
+        if (status) status.textContent = `Showing all ${portfolio.length} projects`;
+      }
+      const featuredGrid = $('[data-projects-featured]');
+      if (featuredGrid && portfolio.length) {
+        const featured = portfolio.filter((p) => p.featured);
+        featuredGrid.innerHTML = (featured.length ? featured : portfolio.slice(0, 2)).map(projectCard).join('');
+      }
+      const services = Array.isArray(SITE.services) ? SITE.services : [];
+      const homeList = $('[data-services-list]');
+      if (homeList && services.length) {
+        homeList.innerHTML = services.map((s) => `<li data-reveal><a href="/services/#${esc(s.slug)}"><span class="sl-title">${esc(s.homeTitle || s.title)}</span><span class="sl-desc">${esc(s.homeDescription || s.description || '')}</span><span class="sl-arrow" aria-hidden="true">${arrow}</span></a></li>`).join('');
+      }
+      const svcGrid = $('[data-services-grid]');
+      if (svcGrid && services.length) {
+        svcGrid.innerHTML = services.map((s) => `<article class="service-card" id="${esc(s.slug)}" data-reveal>
+<div class="sc-top"><span class="sc-icon">${s.iconSvg || ''}</span></div>
+<h2 class="sc-title">${esc(s.title)}</h2>
+<p>${esc(s.description || '')}</p>
+${(s.features || []).length ? `<ul class="tags">${s.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+<a class="sc-link" href="/contact/?service=${esc(s.ctaService || 'website')}"><span>${esc(s.ctaLabel || 'Start a project')}</span>${arrow}</a>
+</article>`).join('');
+      }
+      const testimonials = Array.isArray(SITE.testimonials) ? SITE.testimonials : [];
+      if (testimonials.length) {
+        const section = document.createElement('section');
+        section.className = 'section tint';
+        section.innerHTML = `<div class="wrap"><div class="section-head"><div><p class="eyebrow" data-reveal>Kind words</p><h2 data-split>What clients say.</h2></div></div><div class="service-grid">${testimonials.map((t) => `<article class="service-card" data-reveal><p>“${esc(t.quote || '')}”</p><p><strong>${esc(t.authorName || '')}</strong>${t.authorRole ? ` · ${esc(t.authorRole)}` : ''}</p></article>`).join('')}</div></div>`;
+        const cta = $('.cta-band');
+        if (cta) cta.before(section);
+        else $('main')?.append(section);
+      }
+      const announcements = Array.isArray(SITE.announcements) ? SITE.announcements : [];
+      if (announcements.length && !$('.announce-bar')) {
+        const bar = document.createElement('div');
+        bar.className = 'announce-bar';
+        bar.textContent = String(announcements[0].body || announcements[0].title || '');
+        header?.after(bar);
+      }
+      const site = SITE.site || {};
+      if (site.email) $$('a[href^="mailto:"]').forEach((a) => { a.href = `mailto:${site.email}`; if (a.textContent.includes('@')) a.textContent = site.email; });
+      if (site.phone) $$('a[href^="tel:"]').forEach((a) => { a.href = `tel:${site.phone}`; });
+      if (site.whatsapp) $$('a[href^="https://wa.me/"]').forEach((a) => { const q = a.href.includes('?') ? a.href.slice(a.href.indexOf('?')) : ''; a.href = site.whatsapp.replace(/\?.*$/, '') + q; });
+      if (site.instagram) $$('a[href*="instagram.com"]').forEach((a) => { a.href = site.instagram; });
+    }
+  } catch { /* managed content is progressive enhancement — static HTML stays */ }
+
   /* ---------- Split text & reveals ---------- */
   function splitWords(el) {
     let i = 0;
@@ -361,7 +445,7 @@
           body: JSON.stringify({
             id: enquiryId, name: data.name, business: data.biz, email: data.email, phone: data.phone,
             services: $$('input[name=service]:checked', brief).map((i) => i.value),
-            timeline: data.timeline, message: data.msg, website_url: el.website_url.value,
+            timeline: data.timeline, message: data.msg, website_url: el.website_url.value, page: location.pathname,
           }),
           signal: AbortSignal.timeout(15000),
         });

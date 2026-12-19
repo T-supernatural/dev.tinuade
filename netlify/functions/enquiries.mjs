@@ -71,6 +71,7 @@ async function submit(req, store) {
     services: [...new Set(Array.isArray(body.services) ? body.services : [])].filter((s) => Object.hasOwn(SERVICES, s)).map((s) => SERVICES[s]),
     timeline: text(body.timeline, 120),
     message: text(body.message, 5000),
+    page: text(body.page, 200) || undefined,
   };
   if (!ID.test(enquiry.id)) return reply(400, { error: 'That message could not be read.' });
   if (!enquiry.name) return reply(422, { error: 'Please add your name.', field: 'name' });
@@ -81,6 +82,26 @@ async function submit(req, store) {
 
   // onlyIfNew: a double click or a retry with the same id is stored once.
   await store.setJSON(enquiry.id, enquiry, { onlyIfNew: true });
+  // Optional instant push to the Operations Centre when it is configured
+  // and reachable (OPS_EVENTS_URL, e.g. https://ops.example.com/api/integrations/website/events).
+  // Fire-and-forget: the mailbox pull remains the source of truth.
+  const opsUrl = process.env.OPS_EVENTS_URL || '';
+  if (opsUrl) {
+    try {
+      await fetch(opsUrl, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${token}`,
+          'x-event-id': `enq-${enquiry.id}`,
+          'x-timestamp': String(Date.now()),
+        },
+        body: JSON.stringify({ type: 'enquiry.received', enquiry }),
+      });
+    } catch {
+      /* unreachable Ops Centre — the scheduled pull will collect it */
+    }
+  }
   return reply(201, { ok: true });
 }
 

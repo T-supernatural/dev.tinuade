@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "node scripts/generate-content.mjs && vite --host 0.0.0.0",
+    "prebuild": "node scripts/generate-content.mjs",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0"
   },
