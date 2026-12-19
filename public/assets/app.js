@@ -144,7 +144,7 @@ ${(s.features || []).length ? `<ul class="tags">${s.features.map((f) => `<li>${e
         const bar = document.createElement('div');
         bar.className = 'announce-bar';
         bar.textContent = String(announcements[0].body || announcements[0].title || '');
-        header?.after(bar);
+        header?.prepend(bar);
       }
       const site = SITE.site || {};
       if (site.email) $$('a[href^="mailto:"]').forEach((a) => { a.href = `mailto:${site.email}`; if (a.textContent.includes('@')) a.textContent = site.email; });
