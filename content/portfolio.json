@@ -1,0 +1,125 @@
+[
+  {
+    "shortDescription": "A digital home for a school nurturing future generations.",
+    "category": "Education / Website",
+    "externalUrl": "https://realjoyschools.netlify.app",
+    "theme": "school",
+    "artLines": [
+      "A brighter",
+      "first impression."
+    ],
+    "footLabel": "Web experience",
+    "cats": [
+      "websites",
+      "education"
+    ],
+    "id": "fa56fec8-e10e-4217-ba90-a4b91a9475a2",
+    "slug": "realjoy-schools",
+    "title": "RealJoy Schools",
+    "featured": true,
+    "sortOrder": 0,
+    "version": 1,
+    "updatedAt": "2026-12-19T19:57:31.794Z",
+    "image": null,
+    "gallery": [],
+    "seo": {}
+  },
+  {
+    "shortDescription": "Turning study notes into a more interactive way to learn.",
+    "category": "EdTech / AI application",
+    "externalUrl": "https://studypal.ai.studio",
+    "theme": "study",
+    "artLines": [
+      "Less overwhelm.",
+      "More understanding."
+    ],
+    "footLabel": "Study companion",
+    "cats": [
+      "apps",
+      "education"
+    ],
+    "id": "e8a58322-37be-44c4-8e6d-7a4070b8c395",
+    "slug": "studypal-ai",
+    "title": "StudyPal AI",
+    "featured": true,
+    "sortOrder": 1,
+    "version": 1,
+    "updatedAt": "2026-12-19T19:57:31.796Z",
+    "image": null,
+    "gallery": [],
+    "seo": {}
+  },
+  {
+    "shortDescription": "A dedicated lesson-note portal for RealJoy teachers.",
+    "category": "Education / Teacher portal",
+    "externalUrl": "https://lesson-realjoy-teachers.netlify.app",
+    "theme": "lesson",
+    "artLines": [
+      "More teaching.",
+      "Less paperwork."
+    ],
+    "footLabel": "Web experience",
+    "cats": [
+      "apps",
+      "education"
+    ],
+    "id": "9de4eb24-0079-4048-9912-81171ec3f7be",
+    "slug": "realjoy-lesson-note-portal",
+    "title": "RealJoy Lesson Note Portal",
+    "featured": false,
+    "sortOrder": 2,
+    "version": 1,
+    "updatedAt": "2026-12-19T19:57:31.798Z",
+    "image": null,
+    "gallery": [],
+    "seo": {}
+  },
+  {
+    "shortDescription": "Resources, events and community for LASU Theatre Arts students.",
+    "category": "Community / University website",
+    "externalUrl": "https://atas-lasu.com.ng",
+    "theme": "atas",
+    "artLines": [
+      "A stage for",
+      "the next generation."
+    ],
+    "footLabel": "Web experience",
+    "cats": [
+      "websites"
+    ],
+    "id": "c5af4baa-d914-42cb-8e69-3f10b5e43872",
+    "slug": "atas-lasu",
+    "title": "ATAS-LASU",
+    "featured": false,
+    "sortOrder": 3,
+    "version": 1,
+    "updatedAt": "2026-12-19T19:57:31.800Z",
+    "image": null,
+    "gallery": [],
+    "seo": {}
+  },
+  {
+    "shortDescription": "A digital home for Yakoyo Restaurant.",
+    "category": "Hospitality / Restaurant website",
+    "externalUrl": "https://yakoyorestaurant.netlify.app/",
+    "theme": "yakoyo",
+    "artLines": [
+      "A taste of",
+      "something good."
+    ],
+    "footLabel": "Web experience",
+    "cats": [
+      "websites"
+    ],
+    "id": "3c5cd3c0-9c91-4a69-8c4d-099f9c15e011",
+    "slug": "yakoyo-restaurant",
+    "title": "Yakoyo Restaurant",
+    "featured": false,
+    "sortOrder": 4,
+    "version": 1,
+    "updatedAt": "2026-12-19T19:57:31.802Z",
+    "image": null,
+    "gallery": [],
+    "seo": {}
+  }
+]
