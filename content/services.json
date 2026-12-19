@@ -1,0 +1,86 @@
+[
+  {
+    "homeTitle": "Website development",
+    "homeDescription": "Business websites and custom portals.",
+    "description": "A business website that earns attention. A portal that makes the everyday easier. Built for your people and your goals.",
+    "features": [
+      "Business websites",
+      "Custom portals"
+    ],
+    "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16\"/></svg>",
+    "ctaLabel": "Start a website project",
+    "ctaService": "website",
+    "id": "bc3ddab7-36f5-4461-9353-54fdcbfed421",
+    "slug": "websites",
+    "title": "Websites & portals",
+    "featured": false,
+    "sortOrder": 0,
+    "version": 1,
+    "updatedAt": "2026-12-19T19:57:31.805Z",
+    "image": null,
+    "gallery": [],
+    "seo": {}
+  },
+  {
+    "homeTitle": "Business visibility",
+    "homeDescription": "Google Business Profiles that get you found.",
+    "description": "Help people discover your business and understand what you offer with a clear, professional Google Business Profile.",
+    "features": [
+      "Google Business",
+      "Local visibility"
+    ],
+    "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg>",
+    "ctaLabel": "Get your business found",
+    "ctaService": "google",
+    "id": "f311d326-b587-4c34-8b71-600461e317af",
+    "slug": "visibility",
+    "title": "Get found online",
+    "featured": false,
+    "sortOrder": 1,
+    "version": 1,
+    "updatedAt": "2026-12-19T19:57:31.807Z",
+    "image": null,
+    "gallery": [],
+    "seo": {}
+  },
+  {
+    "description": "Bring your offer to the right audience with thoughtful campaign setup, creative direction and a clear message.",
+    "features": [
+      "Campaigns",
+      "Creative strategy"
+    ],
+    "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11v2a1 1 0 0 0 1 1h2l5 4V6l-5 4H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12\"/></svg>",
+    "ctaLabel": "Plan a campaign",
+    "ctaService": "ads",
+    "id": "220a2e72-4455-4907-ad6c-2c0ad65ec9ef",
+    "slug": "advertising",
+    "title": "Digital advertising",
+    "featured": false,
+    "sortOrder": 2,
+    "version": 1,
+    "updatedAt": "2026-12-19T19:57:31.808Z",
+    "image": null,
+    "gallery": [],
+    "seo": {}
+  },
+  {
+    "description": "Put AI to work where it helps: useful assistants, smarter workflows and tools that give you time back.",
+    "features": [
+      "AI integrations",
+      "Automation"
+    ],
+    "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/></svg>",
+    "ctaLabel": "Explore an AI idea",
+    "ctaService": "ai",
+    "id": "d630cca9-0c71-44e8-a6c0-ab4be3e4d35d",
+    "slug": "ai",
+    "title": "Practical AI solutions",
+    "featured": false,
+    "sortOrder": 3,
+    "version": 1,
+    "updatedAt": "2026-12-19T19:57:31.812Z",
+    "image": null,
+    "gallery": [],
+    "seo": {}
+  }
+]
